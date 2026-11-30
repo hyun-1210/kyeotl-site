@@ -3,85 +3,253 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kyeotl — AI-optimized factory design consulting</title>
-<meta name="description" content="Kyeotl helps manufacturers design better factories. We use AI-driven optimization to plan factory layouts and equipment configurations before anything is built.">
+<title>Kyeotl — Factory design, optimized by AI</title>
+<meta name="description" content="Kyeotl is an early-stage studio in Seoul that uses AI-driven optimization to design factory layouts and equipment configurations before anything is built.">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:title" content="Kyeotl — Factory design, optimized by AI">
+<meta property="og:description" content="AI-driven optimization for factory layouts and equipment configurations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyeotl.com">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Cpath d='M20 14v36M20 33l22-19M26 28l18 22' stroke='%23c6ff3d' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14213d;--muted:#5b6478;--line:#e3e7ef;--bg:#f7f9fc;--accent:#2f5bea;--accent2:#e8eefe}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
-a{color:var(--accent);text-decoration:none}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:800;letter-spacing:.2px;font-size:20px;color:var(--ink)}
-nav a{margin-left:24px;color:var(--muted);font-size:15px}
-nav a:hover{color:var(--ink)}
-.hero{padding:96px 0 80px;background:linear-gradient(180deg,var(--bg),#fff)}
-.hero h1{font-size:46px;line-height:1.15;margin:0 0 20px;max-width:760px}
-.hero p{font-size:20px;color:var(--muted);max-width:680px;margin:0 0 32px}
-.btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 26px;border-radius:8px;font-weight:600}
-.btn:hover{opacity:.92}
-section{padding:72px 0}
-section.alt{background:var(--bg)}
-h2{font-size:30px;margin:0 0 12px}
-.lead{color:var(--muted);max-width:720px;margin:0 0 40px;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.card{border:1px solid var(--line);border-radius:12px;padding:26px;background:#fff}
-.card h3{margin:0 0 8px;font-size:19px}
-.card p{margin:0;color:var(--muted);font-size:16px}
-.step{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--accent2);color:var(--accent);align-items:center;justify-content:center;font-weight:700;margin-bottom:12px}
-.about{max-width:760px;font-size:18px;color:var(--muted)}
-.contact{background:var(--ink);color:#fff;text-align:center}
-.contact h2{color:#fff}
-.contact p{color:#c4cbe0;font-size:18px;margin:0 0 24px}
-.contact .btn{background:#fff;color:var(--ink)}
-footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
-@media(max-width:640px){.hero h1{font-size:34px}nav a{margin-left:14px}}
+:root{--bg:#0b0d12;--bg2:#10131a;--ink:#eef0f4;--mute:#8b92a3;--line:rgba(255,255,255,.1);--acc:#c6ff3d;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:#000}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+/* grain */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:40;mix-blend-mode:difference}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:84px}
+.logo{font-weight:500;font-size:20px;letter-spacing:-.01em;color:#fff;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:#fff;display:inline-block}
+nav{display:flex;gap:36px}
+nav a{font-size:14px;color:#fff;position:relative}
+nav a:after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:#fff;transition:width .35s}
+nav a:hover:after{width:100%}
+.cta-s{font-size:14px;color:#fff;border:1px solid rgba(255,255,255,.6);padding:9px 20px;border-radius:99px;transition:.3s}
+.cta-s:hover{background:#fff;color:#000}
+/* hero */
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:160px 0 56px;overflow:hidden}
+.hero canvas.bg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 70% 30%,transparent,var(--bg) 80%),linear-gradient(180deg,transparent 60%,var(--bg))}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{display:flex;gap:14px;align-items:center;margin-bottom:34px}
+.eyebrow b{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,10.5vw,168px);line-height:.92;letter-spacing:-.025em}
+h1 em{font-style:italic;color:var(--acc)}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+h1 .ln span{display:block;transform:translateY(105%);animation:up 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .ln:nth-child(2) span{animation-delay:.12s}
+h1 .ln:nth-child(3) span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-foot p{max-width:520px;font-size:19px;color:#c7ccd8}
+.scroll{display:flex;gap:10px;align-items:center}
+.scroll i{display:block;width:1px;height:42px;background:linear-gradient(var(--acc),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.marq div{display:flex;gap:56px;white-space:nowrap;width:max-content;animation:mq 38s linear infinite;font-family:var(--serif);font-size:40px;color:#c9cedb}
+.marq span:nth-child(even){color:var(--acc);font-style:italic}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:150px 0;position:relative}
+.sec-h{display:grid;grid-template-columns:240px 1fr;gap:40px;margin-bottom:84px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.6vw,84px);line-height:1;letter-spacing:-.02em;max-width:980px}
+h2 em{font-style:italic;color:var(--acc)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+/* services */
+.svc{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:100px 1fr 1fr 40px;gap:40px;align-items:start;padding:44px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .45s,background .45s}
+.row:before{content:"";position:absolute;inset:0 -40px;background:var(--bg2);opacity:0;transition:.45s;z-index:-1}
+.row:hover:before{opacity:1}
+.row:hover{padding-left:16px}
+.row .n{font-family:var(--mono);color:var(--mute);font-size:13px;padding-top:12px}
+.row h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,52px);line-height:1.05}
+.row p{color:var(--mute);font-size:17px;padding-top:8px}
+.row .ar{font-size:26px;color:var(--acc);transform:translate(-8px,8px);opacity:0;transition:.4s;padding-top:8px}
+.row:hover .ar{opacity:1;transform:none}
+/* demo */
+.demo{background:var(--bg2);border-block:1px solid var(--line)}
+.demo-box{display:grid;grid-template-columns:1.5fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.demo-box canvas{width:100%;height:100%;min-height:440px;display:block}
+.panel{padding:40px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.panel h4{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1}
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.stat b{font-family:var(--mono);font-weight:500;font-size:22px;color:var(--acc)}
+.bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.note{font-size:13px;color:var(--mute)}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);counter-reset:s}
+.step{padding:34px 28px 10px 0;border-right:1px solid var(--line);margin-right:28px;position:relative}
+.step:last-child{border:0;margin:0}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--acc);font-size:13px}
+.step h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:18px 0 12px;line-height:1.05}
+.step p{color:var(--mute);font-size:16px}
+/* principles */
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{border:1px solid var(--line);border-radius:18px;padding:36px;background:linear-gradient(160deg,rgba(255,255,255,.04),transparent);transition:.4s;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+.card:hover{border-color:rgba(198,255,61,.5);transform:translateY(-6px)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05}
+.card p{color:var(--mute);font-size:16px;margin-top:18px}
+/* contact */
+.contact{padding:160px 0 80px;text-align:left}
+.big-mail{display:block;font-family:var(--serif);font-size:clamp(40px,9.4vw,150px);line-height:1;letter-spacing:-.03em;margin:34px 0 56px;transition:color .3s;word-break:break-all}
+.big-mail:hover{color:var(--acc);font-style:italic}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--line);padding-top:36px}
+.cols p{font-size:17px;color:#c7ccd8;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--acc);color:#000;font-weight:500;padding:16px 30px;border-radius:99px;font-size:16px;transition:.3s;cursor:pointer;border:0;font-family:var(--sans)}
+.btn:hover{transform:scale(1.04);box-shadow:0 0 40px rgba(198,255,61,.35)}
+footer{padding:36px 0;border-top:1px solid var(--line);margin-top:110px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+@media(max-width:900px){.wrap{padding:0 22px}nav{display:none}.sec-h{grid-template-columns:1fr;gap:18px;margin-bottom:56px}.row{grid-template-columns:50px 1fr;gap:16px}.row p{grid-column:2}.row .ar{display:none}.demo-box{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--line)}.steps{grid-template-columns:1fr 1fr}.step{margin:0 0 30px;border-right:0}.pr,.cols{grid-template-columns:1fr}section{padding:100px 0}.hero-foot{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .ln span{transform:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="logo">Kyeotl</div>
-  <nav><a href="#services">Services</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="logo" href="#top"><i></i>Kyeotl</a>
+  <nav><a href="#work">What we do</a><a href="#lab">Layout lab</a><a href="#process">Process</a><a href="#about">Principles</a></nav>
+  <a class="cta-s" href="#contact">Start a project</a>
 </div></header>
 
-<div class="hero"><div class="wrap">
-  <h1>Design the factory with AI before you build it.</h1>
-  <p>Kyeotl is an early-stage consultancy that uses AI-driven optimization to plan factory layouts and equipment configurations, so manufacturers can compare many designs on paper instead of finding problems on the floor.</p>
-  <a class="btn" href="#contact">Talk to us</a>
+<main id="top">
+<div class="hero">
+  <canvas class="bg" id="bg"></canvas>
+  <div class="wrap">
+    <div class="eyebrow mono"><b></b>Studio for AI-driven factory design — Seoul, Korea</div>
+    <h1><span class="ln"><span>Factories,</span></span><span class="ln"><span>designed by</span></span><span class="ln"><span><em>optimization.</em></span></span></h1>
+    <div class="hero-foot">
+      <p>We use AI to plan factory layouts and equipment configurations, so manufacturers can compare hundreds of designs on screen instead of discovering problems on the floor.</p>
+      <div class="scroll mono"><i></i>Scroll</div>
+    </div>
+  </div>
+</div>
+
+<div class="marq"><div>
+  <span>Layout optimization</span><span>✦</span><span>Equipment configuration</span><span>✦</span><span>Throughput simulation</span><span>✦</span><span>Material flow</span><span>✦</span><span>Design review</span><span>✦</span>
+  <span>Layout optimization</span><span>✦</span><span>Equipment configuration</span><span>✦</span><span>Throughput simulation</span><span>✦</span><span>Material flow</span><span>✦</span><span>Design review</span><span>✦</span>
 </div></div>
 
-<section id="services"><div class="wrap">
-  <h2>What we do</h2>
-  <p class="lead">We help small and mid-sized manufacturers make better layout and equipment decisions, from a new line to a re-layout of an existing plant.</p>
-  <div class="grid">
-    <div class="card"><h3>Factory layout optimization</h3><p>Where machines, buffers, storage and aisles go, and how material and people move between them.</p></div>
-    <div class="card"><h3>Equipment configuration</h3><p>Which machines, how many, and in what arrangement to meet your throughput, cost and space targets.</p></div>
-    <div class="card"><h3>Design review with simulation</h3><p>Compare alternatives under the same conditions and see bottlenecks before capital is committed.</p></div>
+<section id="work"><div class="wrap">
+  <div class="sec-h"><div class="mono rv">( 01 ) What we do</div><h2 class="rv">Better decisions <em>before</em> the first machine is bought.</h2></div>
+  <div class="svc">
+    <div class="row rv"><div class="n">01</div><h3>Factory layout optimization</h3><p>Where machines, buffers, storage and aisles go — and how material and people move between them. We search the design space instead of guessing.</p><div class="ar">↗</div></div>
+    <div class="row rv"><div class="n">02</div><h3>Equipment configuration</h3><p>Which machines, how many, and in what arrangement to meet your throughput, cost and floor-space targets.</p><div class="ar">↗</div></div>
+    <div class="row rv"><div class="n">03</div><h3>Simulation-backed review</h3><p>Leading candidates are compared under identical conditions, with bottlenecks and trade-offs made visible before capital is committed.</p><div class="ar">↗</div></div>
+    <div class="row rv"><div class="n">04</div><h3>Re-layout of existing plants</h3><p>Improve an operating line without a ground-up rebuild: find the moves that cut travel, waiting and congestion the most.</p><div class="ar">↗</div></div>
   </div>
 </div></section>
 
-<section id="approach" class="alt"><div class="wrap">
-  <h2>How we work</h2>
-  <p class="lead">A short, structured engagement that turns your requirements into a ranked set of designs you can evaluate.</p>
-  <div class="grid">
-    <div class="card"><div class="step">1</div><h3>Define requirements</h3><p>Products, volumes, constraints, budget and floor space, written down in a form a model can use.</p></div>
-    <div class="card"><div class="step">2</div><h3>Generate and optimize</h3><p>AI-driven search proposes many candidate layouts and equipment sets and scores each against your targets.</p></div>
-    <div class="card"><div class="step">3</div><h3>Validate and decide</h3><p>We simulate the leading candidates, explain the trade-offs, and help you pick and refine one.</p></div>
+<section class="demo" id="lab"><div class="wrap">
+  <div class="sec-h"><div class="mono rv">( 02 ) Layout lab</div><h2 class="rv">Watch a layout <em>find itself.</em></h2></div>
+  <div class="demo-box rv">
+    <canvas id="lab-cv"></canvas>
+    <div class="panel">
+      <div>
+        <h4>Illustration: simulated annealing on a small shop floor.</h4>
+        <p class="note" style="margin-top:14px">Nine machines start in a random arrangement. The optimizer swaps positions and keeps changes that shorten the weighted material flow between them.</p>
+      </div>
+      <div>
+        <div class="stat"><span class="mono">Weighted travel</span><b id="cost">—</b></div>
+        <div class="stat"><span class="mono">Improvement</span><b id="imp">—</b></div>
+        <div class="bar" style="margin-top:22px"><i id="prog"></i></div>
+        <p class="note" style="margin-top:16px">Schematic demo, not client data. Real projects add constraints such as machine footprints, aisles, safety zones, and cost.</p>
+      </div>
+      <button class="btn" id="again">Re-shuffle ↻</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="sec-h"><div class="mono rv">( 03 ) Process</div><h2 class="rv">From requirements to a <em>ranked shortlist.</em></h2></div>
+  <div class="steps">
+    <div class="step rv"><h3>Define</h3><p>Products, volumes, constraints, budget and floor space — written in a form a model can use.</p></div>
+    <div class="step rv"><h3>Generate</h3><p>AI-driven search proposes many candidate layouts and equipment sets.</p></div>
+    <div class="step rv"><h3>Validate</h3><p>Simulate the leading candidates, score them against your targets, and expose the trade-offs.</p></div>
+    <div class="step rv"><h3>Decide</h3><p>We help you choose and refine one design, with the reasoning documented.</p></div>
   </div>
 </div></section>
 
 <section id="about"><div class="wrap">
-  <h2>About Kyeotl</h2>
-  <p class="about">Kyeotl is an early-stage venture based in Seoul, Korea, working on AI for manufacturing design. We take on a limited number of projects, which lets us work closely with each customer and learn from real factory problems.</p>
+  <div class="sec-h"><div class="mono rv">( 04 ) Principles</div><h2 class="rv">Early-stage, <em>on purpose.</em></h2></div>
+  <div class="pr">
+    <div class="card rv"><h3>Physics first</h3><p>Designs are judged by how a factory actually behaves — flow, capacity, waiting — not by how a drawing looks.</p></div>
+    <div class="card rv"><h3>Transparent by default</h3><p>You see the alternatives, the scores, and why one wins. No black-box recommendation.</p></div>
+    <div class="card rv"><h3>Few projects, close work</h3><p>We take on a limited number of engagements and learn from real factory problems alongside you.</p></div>
+  </div>
 </div></section>
 
-<section id="contact" class="contact"><div class="wrap">
-  <h2>Get in touch</h2>
-  <p>Tell us about your factory or planned line. We will reply within a few business days.</p>
-  <a class="btn" href="mailto:hello@kyeotl.com">hello@kyeotl.com</a>
+<section class="contact" id="contact"><div class="wrap">
+  <div class="mono rv">( 05 ) Contact</div>
+  <a class="big-mail rv" href="mailto:hello@kyeotl.com">hello@kyeotl.com</a>
+  <div class="rv" style="margin-bottom:70px"><a class="btn" href="mailto:hello@kyeotl.com?subject=Project%20inquiry&body=Hi%20Kyeotl%2C%0A%0ACompany%3A%0AProducts%20%2F%20volumes%3A%0AWhat%20we%20want%20to%20improve%3A%0A">Tell us about your factory →</a></div>
+  <div class="cols rv">
+    <div><div class="mono">Studio</div><p>Seoul, Republic of Korea</p></div>
+    <div><div class="mono">Local time</div><p id="clock">—</p></div>
+    <div><div class="mono">Response</div><p>We reply within a few business days.</p></div>
+  </div>
+  <footer><div class="wrap" style="padding:0"><span class="mono">© 2026 Kyeotl</span><span class="mono">Factory design, optimized by AI</span></div></footer>
 </div></section>
+</main>
 
-<footer><div class="wrap">© 2026 Kyeotl. All rights reserved.</div></footer>
+<script>
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// clock (Seoul)
+const clk=()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'})+' KST'};clk();setInterval(clk,30000);
+
+// hero background: drifting factory-grid with moving material "packets"
+(function(){
+  const c=document.getElementById('bg'),x=c.getContext('2d');let W,H,dpr=Math.min(devicePixelRatio||1,2),pk=[];
+  const nodes=[];const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){W=c.width=c.offsetWidth*dpr;H=c.height=c.offsetHeight*dpr;nodes.length=0;const g=110*dpr;for(let i=g/2;i<W;i+=g)for(let j=g/2;j<H;j+=g)nodes.push({x:i,y:j,g});pk=[];for(let k=0;k<26;k++)pk.push(np())}
+  function np(){const n=nodes[Math.random()*nodes.length|0]||{x:0,y:0,g:100};return{x:n.x,y:n.y,d:Math.random()<.5?0:1,s:(.4+Math.random()*.9)*dpr,l:0,max:n.g*(1+(Math.random()*4|0))}}
+  function draw(){x.clearRect(0,0,W,H);
+    x.fillStyle='rgba(255,255,255,.16)';nodes.forEach(n=>{x.fillRect(n.x-1,n.y-1,2*dpr,2*dpr)});
+    pk.forEach((p,i)=>{if(p.d)p.y+=p.s;else p.x+=p.s;p.l+=p.s;if(p.l>p.max)pk[i]=np();
+      x.strokeStyle='rgba(198,255,61,.5)';x.lineWidth=1.2*dpr;x.beginPath();x.moveTo(p.d?p.x:p.x-p.s*14,p.d?p.y-p.s*14:p.y);x.lineTo(p.x,p.y);x.stroke();
+      x.fillStyle='#c6ff3d';x.fillRect(p.x-2*dpr,p.y-2*dpr,4*dpr,4*dpr)});
+    if(!reduce)requestAnimationFrame(draw)}
+  addEventListener('resize',size);size();draw();
+})();
+
+// layout lab: simulated annealing
+(function(){
+  const cv=document.getElementById('lab-cv'),x=cv.getContext('2d');let dpr=Math.min(devicePixelRatio||1,2);
+  const COLS=4,ROWS=3,N=9,names=['Cut','Mill','Turn','Weld','Paint','Test','Pack','Store','QC'];
+  const flows=[[0,1,9],[1,2,8],[2,3,7],[3,4,6],[4,5,5],[5,6,8],[6,7,6],[0,3,4],[1,4,3],[2,5,4],[3,8,5],[8,6,3],[0,7,2],[5,8,4]];
+  let slot,cost,T,iter,start,best;const MAX=2600;
+  const pos=s=>[s%COLS,Math.floor(s/COLS)];
+  function calc(sl){let c=0;flows.forEach(([a,b,w])=>{const[p,q]=pos(sl[a]),[r,s]=pos(sl[b]);c+=w*(Math.abs(p-r)+Math.abs(q-s))});return c}
+  function reset(){const arr=[...Array(COLS*ROWS).keys()].sort(()=>Math.random()-.5);slot=arr.slice(0,N);cost=calc(slot);start=cost;best=cost;T=14;iter=0}
+  function step(k){for(let i=0;i<k&&iter<MAX;i++,iter++){const a=Math.random()*N|0;let target=Math.random()*(COLS*ROWS)|0;const b=slot.indexOf(target);const old=slot[a];if(b>=0){slot[b]=old;slot[a]=target}else slot[a]=target;const nc=calc(slot);const d=nc-cost;if(d<=0||Math.random()<Math.exp(-d/T)){cost=nc;if(cost<best)best=cost}else{if(b>=0){slot[a]=old;slot[b]=target}else slot[a]=old}T=Math.max(.05,T*.9985)}}
+  const cs={};function fit(){const w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cs.w=w;cs.h=h}
+  const cur=Array.from({length:N},()=>[0,0]);
+  function draw(){const w=cs.w*dpr,h=cs.h*dpr;x.clearRect(0,0,w,h);const pad=44*dpr,cw=(w-pad*2)/COLS,ch=(h-pad*2)/ROWS;
+    x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=1;for(let i=0;i<=COLS;i++){x.beginPath();x.moveTo(pad+i*cw,pad);x.lineTo(pad+i*cw,h-pad);x.stroke()}for(let j=0;j<=ROWS;j++){x.beginPath();x.moveTo(pad,pad+j*ch);x.lineTo(w-pad,pad+j*ch);x.stroke()}
+    for(let m=0;m<N;m++){const[p,q]=pos(slot[m]);const tx=pad+(p+.5)*cw,ty=pad+(q+.5)*ch;cur[m][0]+=(tx-(cur[m][0]||tx))*.18||0;cur[m][1]+=(ty-(cur[m][1]||ty))*.18||0;if(!cur[m][0]){cur[m][0]=tx;cur[m][1]=ty}}
+    flows.forEach(([a,b,wt])=>{x.strokeStyle='rgba(198,255,61,'+(.12+wt*.05)+')';x.lineWidth=(.6+wt*.35)*dpr;x.beginPath();x.moveTo(cur[a][0],cur[a][1]);x.lineTo(cur[b][0],cur[b][1]);x.stroke()});
+    const bw=cw*.62,bh=ch*.5;for(let m=0;m<N;m++){const X=cur[m][0],Y=cur[m][1];x.fillStyle='#10131a';x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1.2*dpr;x.beginPath();x.roundRect(X-bw/2,Y-bh/2,bw,bh,8*dpr);x.fill();x.stroke();x.fillStyle='#eef0f4';x.font=(13*dpr)+'px JetBrains Mono, monospace';x.textAlign='center';x.textBaseline='middle';x.fillText(names[m],X,Y)}
+    document.getElementById('cost').textContent=cost;document.getElementById('imp').textContent=start?('−'+Math.round((1-cost/start)*100)+'%'):'—';document.getElementById('prog').style.width=(iter/MAX*100)+'%'}
+  let running=false;function loop(){step(6);draw();if(running)requestAnimationFrame(loop)}
+  new IntersectionObserver(es=>{es.forEach(e=>{running=e.isIntersecting;if(running)requestAnimationFrame(loop)})},{threshold:.2}).observe(cv);
+  document.getElementById('again').onclick=()=>{reset()};
+  addEventListener('resize',fit);fit();reset();draw();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){step(MAX);draw()}
+})();
+</script>
 </body>
 </html>
